@@ -7,36 +7,45 @@
 
 label start:
 
-    # Show a background. This uses a placeholder by default, but you can
-    # add a file (named either "bg room.png" or "bg room.jpg") to the
-    # images directory to show it.
-
-    scene bg_city with fade
-
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
-
-    show yuvraj casual neutral at right
-    with moveinright 
-    with dissolve
-    # These display lines of dialogue.
-    yuvraj "Hello, world! This is my first time using RenPy and it is quite scary cause I don't know how to write a good visual novel script." (cb_name = "yuvraj")
-    #hide yuvraj casual neutral
+    scene bg_city with dissolve
 
     show rani casual neutral at left
     with moveinleft
+    with dissolve
 
-    rani "Oh my god, Yuvi!! Will you shut the fuck up???" (cb_name = "rani")
+    rani "what's your name?" (cb_name="rani")
+    show yuvraj casual neutral at right
+    with moveinright
+    with dissolve
+    menu:
+        "My name is {i}Yuvraj{/i}.":
+            rani "That's what I thought!" (cb_name="rani")
 
-    rani "Let me continue how to get started with RenPy." (cb_name = "rani")
+        "My name is BWEAH!!":
+            rani "I'm not sure I believe you." (cb_name="rani")
+            jump confusion
 
-    rani "Once you install it and run it, just add images and dialogues and what not like how I am speaking." (cb_name = "rani")
+        "Say nothing.":
+            jump say_nothing
 
-    yuvraj "I THINK I AM GONNA DIE!! RANI HELP ME!! I THINK I AM HAVING A PANIC ATTACK!!" (cb_name = "yuvraj")
-
-    rani "Yuvraj i told you before and I won't say it again, I will kill you." (cb_name = "rani")
+    yuvraj "What's your name?" (cb_name="yuvraj")
+    rani "My name is Rani." (cb_name="rani")
+    yuvraj "{b}I like your name.{/b}" (cb_name="yuvraj")
+    
 
     # This ends the game.
 
+    return
+
+label say_nothing:
+    yuvraj "..." (cb_name="yuvraj")
+    rani "..." (cb_name="rani")
+    "They stared at each other for quite a while."
+
+    return
+
+label confusion:
+    "They both seems confused to get to know each other."
+    rani "Are you sure that is your real name?" (cb_name="rani")
+    yuvraj "BWEAH!!" (cb_name="yuvraj")
     return
