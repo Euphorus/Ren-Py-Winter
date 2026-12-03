@@ -2,7 +2,7 @@
 
 
 define rani = Character("Rani", color="#E117E8", callback = name_callback, cb_name = "rani")
-define yuvraj = Character("Yuvraj", color="#D42D0D", callback=name_callback, cb_name = "yuvraj")
+define yuvraj = Character("[male_character]", color="#D42D0D", callback=name_callback, cb_name = "yuvraj")
 
 image rani casual neutral = At('rani_casual_neutral', sprite_highlight('rani'))
 image yuvraj casual neutral = At('yuvraj_casual_neutral', sprite_highlight('yuvraj'))
