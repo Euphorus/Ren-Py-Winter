@@ -525,7 +525,7 @@ label relapse_start:
         scene black 
         $ skip_text = SKIP_LINES[skip_day - 26]
         #centered "{size=48}[skip_day]th December{/size}\n\n{i}[skip_text]{/i}"
-        $ skip_text += 1
+        $ skip_day += 1
 
     n "The days blue. I lose [days_lost] of them."
     n "No manga, no music, no dance with BLAHAJ. Just fire, floor and the loop."
@@ -572,7 +572,7 @@ label the_wheel:
     uv "What the .."
     nvl clear
 
-    show wheel at wheeL_grabbed
+    show wheel at wheel_grabbed
     n "I reach out and grab it. It stops dead in my hands."
     n "I look straight into the camera."
     uv "SO YOU'RE THE ONES CONTROLLING MY LIFE, HUH?!"
