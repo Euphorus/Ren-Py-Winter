@@ -117,6 +117,12 @@
                 "settings": {
                     "foreground": "#ff8fb3"
                 }
+            },
+            {
+                "scope": "renpy.meta.color.#ff8f",
+                "settings": {
+                    "foreground": "#ff8f"
+                }
             }
         ]
     }
