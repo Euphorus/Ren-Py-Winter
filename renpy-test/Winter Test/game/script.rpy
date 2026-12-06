@@ -27,6 +27,90 @@ image snow2 = Fixed(SnowBlossom("images/snow2.png", 50, xspeed=(20, 50), yspeed=
 
 
 ##this is a test for the wheel to see if it is worth it or not!
+# ---- THE WHEEL ------------------------------------------------------
+# Your wheel.png has the special (4th) slice in the BOTTOM-RIGHT quadrant,
+# centred 135 degrees clockwise from the top. The pointer sits at the TOP,
+# so the wheel must finish 225 degrees further round:
+#     4 full turns (1440) + 225 = 1665
+# If you ever redraw the wheel, change WHEEL_STOP below.
+#
+# Each `show wheel at ...` continues from the previous state (position,
+# zoom, alpha, rotation), so the moves blend into one another.
+
+# 1) faint, half out of frame: "behind my left shoulder"
+transform wheel_behind:
+    anchor (0.5, 0.5)
+    pos (0.04, 0.30)
+    zoom 0.45
+    alpha 0.30
+    rotate 0
+
+# 2) after the player's click: it starts to spin, brighter, still behind
+transform wheel_spin_behind:
+    anchor (0.5, 0.5)
+    pos (0.04, 0.30)
+    zoom 0.45
+    alpha 0.80
+    rotate 0
+    linear 1.2 rotate 360
+    repeat
+
+# 3) it drifts forward to arm's length while still spinning
+transform wheel_to_front:
+    anchor (0.5, 0.5)
+    parallel:
+        easein 1.5 pos (0.5, 0.45) zoom 1.0 alpha 1.0
+    parallel:
+        linear 1.0 rotate 360
+        repeat
+
+# 4) it slows and lands the special slice under the pointer
+define WHEEL_STOP = 1665
+
+transform wheel_stop:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.45)
+    zoom 1.0
+    alpha 1.0
+    ease 2.5 rotate WHEEL_STOP
+
+# 5) he grabs it
+transform wheel_grabbed:
+    anchor (0.5, 0.5)
+    pos (0.5, 0.45)
+    rotate WHEEL_STOP
+    ease 0.3 zoom 1.1
+
+# The fixed pointer at the top of the wheel. Tweak the y value (0.18)
+# if your project isn't 1920x1080 or your wheel is a different size.
+transform wheel_pointer_tick:
+    anchor (0.5, 1.0)
+    pos (0.5, 0.18)
+    rotate 0
+    block:
+        ease 0.15 rotate -14
+        ease 0.15 rotate 0
+        repeat 8
+
+transform hint_fade:
+    alpha 0.0
+    pause 4.0
+    linear 1.5 alpha 0.8
+
+# The player has to click the shimmer. It auto-continues after 12 seconds
+# so nobody gets stuck.
+screen wheel_hint():
+    modal True
+    imagebutton:
+        anchor (0.5, 0.5)
+        pos (0.04, 0.30)
+        idle Transform("wheel", zoom=0.45, alpha=0.01)
+        hover Transform("wheel", zoom=0.45, alpha=0.55)
+        focus_mask None
+        action Return("spin")
+    text "{i}something is shimmering...{/i}" xalign 0.5 yalign 0.92 size 30 color "#ffffff" at hint_fade
+    timer 12.0 action Return("auto")
+
 
 
 
@@ -128,7 +212,7 @@ label start:
 
     
     
-    return
+    #return
 
 
 
@@ -174,7 +258,7 @@ label day_25:
         "{color=#ff8fb3}The quick fix...{/color}":
             $ relapsed = True
             $ relapse_days = 25
-            #jump relapse_start
+            jump relapse_start
 
     n "Evening comes. The fire is getting dim. (insert Clash Royale King GRRRR emote)."
     n "Just before sleep, a tune starts humming itself in my head. I don't know where and how it came."
@@ -469,9 +553,70 @@ label the_wheel:
 
     call screen wheel_hint
 
+    show wheel at wheel_spin_behind
+    #audio for the wheel spinning
+    n "Something just started spinning."
+    n "I didn't touch anything. It began the very second someone clicked."
+    n "I turn my head slowly, over my left shoulder."
+    nvl clear 
+
+    show wheel at wheel_to_front
+    n "It drifts forward until it's an arm's length from my face. Spinning."
+    n "Four slices, all in my handwriting: {b}SLEEP. READ. PLAY.{/b} And one that glows."
+    nvl clear 
+
+    show wheel at wheel_stop
+    #show wheel_pointer at wheel_pointer_tick
+    #play a sound
+    n "It slows. The pointer ticks across each slice and stops on the glowing one."
+    uv "What the .."
+    nvl clear
+
+    show wheel at wheeL_grabbed
+    n "I reach out and grab it. It stops dead in my hands."
+    n "I look straight into the camera."
+    uv "SO YOU'RE THE ONES CONTROLLING MY LIFE, HUH?!"
+    uv "YOU REALLY THINK YOU HAVE CONTROL OVER ME?? NO WAY. NOT ANYMORE."
+    uv "IT'S MY LIFE. I DECIDE WHAT TO DO."
+    hide wheel
+    n "I throw it across the room. It shatters somewhere in the dark."
+    nvl clear 
+
+    scene bg_snowstreet
+    with fade 
+    show snow1
+    n "I get up, pull on my boots, and shovel my way through to the neighbours."
+    show neighbourrrrrr with dissolve 
+    nb "You're alive!! Come in, come in!"
+    n "Luckily, they're alive too. I checked up the forecast cuase they had internet, apparently"
+    n "From the 1st of January, it's going to be sunny all the way through."
+    n "{b}THANKS GLOBAL WARMING, I GUESS{/b}"
+    nvl clear
+    hide neighbourrrrrr with dissolve 
+    hide snow1
+
+    call to_living_room(False)
+    n "Back home, I start packing. The electricity is back."
+    n "Good"
+    n "Internet. Mails from my mom. Any updates while I was dark."
+    n "I type to her reply with my trembling hands."
+    uv "I'M COMING HOME MA!! I DON'T WANT TO LEAVE YOU GUYS ALONE AGAIN."
+    uv "I WILL FIX EVERYTHING"
+    uv "Alright time to book the flight tickets back to India, and..."
+    nvl clear 
+
+    n "Wait."
+    n "What about the addiction?"
+    n "What about it?"
+    n "It doesn't vanish, you can say that. But when you stop trying to fill the silence with external or materialistic stuff and start filling it with people and little purpose, it gets quieter on its own."
+    uv "I've found something to live for. "
+    nvl clear 
+    $ persistent.ending_wheel = True
+    jump good_ending
 
 
-    return
+
+    #return
 
 
 ##=======================================================================
@@ -479,6 +624,23 @@ label the_wheel:
 ##      GUITAR ENDING
 ##=======================================================================
 label guitar_ending:
+    scene black 
+    with fade 
+    "{b}BONUS STUFF{/b}"
+    "A figure steps out of the dark. My face. My gamer posture."
+    uv "Previous me."
+
+    n "Well I don't have a plan to fight it. I have a guitar, and a very dumb idea."
+    uv "Fine. Have it your way? Here."
+    nvl clear 
+
+    #do that sick video things
+    scene black 
+    "Silence."
+
+
+    $ persistent.ending_guitar = True
+
 
     return
 
@@ -487,6 +649,32 @@ label guitar_ending:
 ##      THE GOOD ENDING I ALWAYS WANTED
 ##=======================================================================
 label good_ending:
+    scene bg_airport
+    with fade 
+    if relapsed:
+        n "I don't pretend those lost days didn't happen. I'm bringing them home with me."
+        n "At the airport gate, I turn the phone back on."
+        n "No notifications. Nice!!"
+        n "I call one number."
+        show mom_insight
+        show mom_portrait
+        ma "Beta?"
+        uv "Ma. I'm coming home"
+        n "She doesn't say anything for a moment. And that's okay. This silence doesn't need filling."
+        ma "We'll keep the lights on."
+        hide mom_portrait with dissolve
+        hide mom_insight with dissolve
 
+        n "I kept my guitar. I kept my comics."
+        n "BLAHAJ gonna be my travel partner, as always."
+        nvl clear 
+
+        $ persistent.ending_good = True
+        scene black with fade
+        centered "{i}ENDING: HOMEWARD{/i}"
+        if guitar_days >= 3 and not relapsed:
+            centered "{i}BONUS: POWER OF GUITAR{/i}"
+        elif relapsed:
+            centered "{i}VARIANT: OFF THE WHEEL{/i}"
+            #block of code to run
     return
-
