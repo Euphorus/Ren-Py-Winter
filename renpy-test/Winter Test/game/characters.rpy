@@ -1,9 +1,7 @@
 #Characters go here. You can add more characters by copying the define line and changing the name and color.
+define uv = Character('Yuvraj', color="#1e00ff")
+define ma = Character('Ma', kind=nvl, color="#e47494")
+define nb = Character('Neighbour', kind=nvl, color="#de0021")
 
-
-define rani = Character("Rani", color="#E117E8", callback = name_callback, cb_name = "rani")
-define yuvraj = Character("[male_character]", color="#D42D0D", callback=name_callback, cb_name = "yuvraj")
-
-image rani casual neutral = At('rani_casual_neutral', sprite_highlight('rani'))
-image yuvraj casual neutral = At('yuvraj_casual_neutral', sprite_highlight('yuvraj'))
-
+#this is the narrator, I really love the Birds of Blood and Snow, the glaze will never stop!!
+define n = Character(None, what_color="ffffff", kind=nvl)
