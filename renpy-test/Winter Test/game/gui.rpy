@@ -9,7 +9,7 @@ init offset = -2
 ## Calling gui.init resets the styles to sensible default values, and sets the
 ## width and height of the game.
 init python:
-    gui.init(1280, 720)
+    gui.init(1400, 980)
 
 ## Enable checks for invalid or unstable properties in screens or transforms
 define config.check_conflicting_properties = True
@@ -64,7 +64,7 @@ define gui.text_font = "manga_font.ttf"
 define gui.name_text_font = "manga_font.ttf"
 
 ## The font used for out-of-game text.
-define gui.interface_text_font = "manga_font.ttf"
+define gui.interface_text_font = "main_menu.ttf"
 
 ## The size of normal dialogue text.
 define gui.text_size = 30
@@ -371,21 +371,21 @@ define gui.nvl_borders = Borders(1, 15, 0, 30)
 
 ## The maximum number of NVL-mode entries Ren'Py will display. When more entries
 ## than this are to be show, the oldest entry will be removed.
-define gui.nvl_list_length = 6
+define gui.nvl_list_length = 8
 
 ## The height of an NVL-mode entry. Set this to None to have the entries
 ## dynamically adjust height.
-define gui.nvl_height = 173
+define gui.nvl_height = None
 
 ## The spacing between NVL-mode entries when gui.nvl_height is None, and between
 ## NVL-mode entries and an NVL-mode menu.
-define gui.nvl_spacing = 15
+define gui.nvl_spacing = 24
 
 ## The position, width, and alignment of the label giving the name of the
 ## speaking character.
-define gui.nvl_name_xpos = 645
 define gui.nvl_name_ypos = 0
-define gui.nvl_name_width = 225
+define gui.nvl_name_width = int(config.screen_width * 0.6)
+define gui.nvl_name_xpos = (config.screen_width - gui.nvl_text_width) // 2
 define gui.nvl_name_xalign = 1.0
 
 ## The position, width, and alignment of the dialogue text.

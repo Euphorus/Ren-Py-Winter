@@ -22,8 +22,8 @@ image phone_9_missed:
     0.2
     repeat
 
-image snow1 = Fixed(SnowBlossom("images/snow1.png", 50, xspeed=(20, 50), yspeed=(100, 200)))
-image snow2 = Fixed(SnowBlossom("images/snow2.png", 50, xspeed=(20, 50), yspeed=(100, 200)))
+#image snow1 = Fixed(SnowBlossom("images/snow1.png", 50, xspeed=(20, 50), yspeed=(100, 200)))
+#image snow2 = Fixed(SnowBlossom("images/snow2.png", 50, xspeed=(20, 50), yspeed=(100, 200)))
 
 
 ##this is a test for the wheel to see if it is worth it or not!
@@ -548,7 +548,8 @@ label the_wheel:
     n "I lost my appetite for everything. I'm a bean that lives. gets warm, and goes round and round in the same loop."
     n "The silence is back, and it needs filling. {i}What do I do?{/i}"
 
-    show wheel with dissolve
+    show wheel at wheel_behind 
+    with dissolve 
     n "Something shimmers at the end of my vision. Behind my left shoulder."
 
     call screen wheel_hint
@@ -652,29 +653,28 @@ label good_ending:
     scene bg_airport
     with fade 
     if relapsed:
-        n "I don't pretend those lost days didn't happen. I'm bringing them home with me."
-        n "At the airport gate, I turn the phone back on."
-        n "No notifications. Nice!!"
-        n "I call one number."
-        show mom_insight
-        show mom_portrait
-        ma "Beta?"
-        uv "Ma. I'm coming home"
-        n "She doesn't say anything for a moment. And that's okay. This silence doesn't need filling."
-        ma "We'll keep the lights on."
-        hide mom_portrait with dissolve
-        hide mom_insight with dissolve
+            n "I don't pretend those lost days didn't happen. I'm bringing them home with me."
+    n "At the airport gate, I turn the phone back on."
+    n "No notifications. Nice!!"
+    n "I call one number."
+    show mom_insight
+    show mom_portrait
+    ma "Beta?"
+    uv "Ma. I'm coming home"
+    n "She doesn't say anything for a moment. And that's okay. This silence doesn't need filling."
+    ma "We'll keep the lights on."
+    hide mom_portrait with dissolve
+    hide mom_insight with dissolve
 
-        n "I kept my guitar. I kept my comics."
-        n "BLAHAJ gonna be my travel partner, as always."
-        nvl clear 
+    n "I kept my guitar. I kept my comics."
+    n "BLAHAJ gonna be my travel partner, as always."
+    nvl clear 
 
-        $ persistent.ending_good = True
-        scene black with fade
-        centered "{i}ENDING: HOMEWARD{/i}"
-        if guitar_days >= 3 and not relapsed:
-            centered "{i}BONUS: POWER OF GUITAR{/i}"
-        elif relapsed:
-            centered "{i}VARIANT: OFF THE WHEEL{/i}"
-            #block of code to run
+    $ persistent.ending_good = True
+    scene black with fade
+    centered "{i}ENDING: HOMEWARD{/i}"
+    if guitar_days >= 3 and not relapsed:
+        centered "{i}BONUS: POWER OF GUITAR{/i}"
+    elif relapsed:
+        centered "{i}VARIANT: OFF THE WHEEL{/i}"
     return

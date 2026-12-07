@@ -220,14 +220,23 @@ style choice_vbox:
     xalign 0.5
     ypos 405
     yanchor 0.5
-
-    spacing gui.choice_spacing
+    spacing 14
 
 style choice_button is default:
-    properties gui.button_properties("choice_button")
+    xsize 1000
+    ysize 110
+    background None 
+    padding (80, 0, 40, 0)
+    hover_background "p5"
 
 style choice_button_text is default:
-    properties gui.text_properties("choice_button")
+    font "main_menu.ttf"
+    size 34
+    xalign 0.5
+    yalign 0.5
+    idle_color "#ffffff"
+    hover_color "#ffffff"
+    outlines[(3, "#000000", 0, 0)]
 
 
 ## Quick Menu screen ###########################################################
@@ -289,26 +298,26 @@ style quick_button_text:
 screen navigation():
 
     vbox:
-        style_prefix "navigation"
-
-        xalign 0.8
+        style_prefix "p5"
+        xpos 100
         yalign 0.8
+        #spacing 6
 
-        spacing gui.navigation_spacing
+        spacing 6
 
         if main_menu:
 
-            textbutton _("Start") action Start()
+            textbutton _("Start") action Start() xoffset 0
 
         else:
 
-            textbutton _("History") action ShowMenu("history")
+            textbutton _("History") action ShowMenu("history") xoffset 0
 
-            textbutton _("Save") action ShowMenu("save")
+            textbutton _("Save") action ShowMenu("save") xoffset 20
 
-        textbutton _("Load") action ShowMenu("load")
+        textbutton _("Load") action ShowMenu("load") xoffset -10
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+        textbutton _("Preferences") action ShowMenu("preferences") xoffset 15
 
         if _in_replay:
 
@@ -316,9 +325,9 @@ screen navigation():
 
         elif not main_menu:
 
-            textbutton _("Main Menu") action MainMenu()
+            textbutton _("Main Menu") action MainMenu() xoffset 15
 
-        textbutton _("About") action ShowMenu("about")
+        textbutton _("About") action ShowMenu("about") xoffset 0
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
@@ -329,7 +338,7 @@ screen navigation():
 
             ## The quit button is banned on iOS and unnecessary on Android and
             ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+            textbutton _("Quit") action Quit(confirm=not main_menu) xoffset 25
 
 
 style navigation_button is gui_button
