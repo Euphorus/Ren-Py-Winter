@@ -124,12 +124,38 @@ default days_lost = 0
 default mom_insight = False
 
 #workout montage mayne!!
-default qte_clicks = 0
 default workout_wins = 0
 default ex_i = 0
 default ex_name = ""
 default ex_goal = 0
-define EXERCISES = [("Pushups", 10), ("Pullups", 6), ("Situps", 10), ("Squats", 10), ("Jump rope", 200)]
+default qte_clicks = 0
+default qte_bar = 100.0
+default ex_drain = 1.5
+
+# (name, reps needed, how fast the bar drains)
+define EXERCISES = [
+    ("Push-ups", 10, 2.8),
+    ("Pull-ups", 8, 3.0),
+    ("Sit-ups", 12, 3.0),
+    ("Squats", 12, 3.6),
+    ("Jump rope", 20, 4.4),
+]
+
+init python:
+    def qte_push(goal, gain):
+        global qte_clicks, qte_bar
+        qte_clicks += 1
+        qte_bar = min(100.0, qte_bar + gain)
+        if qte_clicks >= goal:
+            return "win"
+
+    def qte_tick(drain):
+        global qte_bar
+        qte_bar -= drain
+        if qte_bar <= 0:
+            qte_bar = 0
+            return "fail"
+
 
 #relapse crashout mayne!!
 default skip_day = 0
@@ -147,12 +173,29 @@ default persistent.ending_guitar = False
 default persistent.ending_wheel = False
 
 ## screen for the qts, nevermind
-screen qte_screen(prompt, seconds):
+screen qte_screen(prompt, goal, drain):
     modal True
-    text "[prompt]" xalign 0.5 ypos 0.25 size 60
-    text "Reps: [qte_clicks]" xalign 0.5 ypos 0.42 size 40
-    textbutton "PUSH!" xalign 0.5 ypos 0.6 text_size 64 action SetVariable("qte clicks", qte_clicks + 1)
-    timer seconds action Return(True)
+    text "[prompt]" xalign 0.5 ypos 0.2 size 60
+    text "Reps: [qte_clicks] / [goal]" xalign 0.5 ypos 0.32 size 40
+
+    frame:
+        xalign 0.5
+        ypos 0.45
+        xsize 800
+        ysize 40
+        padding (0, 0)
+        background Solid("#333333")
+        add Solid("#e6e6e6" if qte_bar > 30 else "#8a8a8a") xysize (max(1, int(8 * qte_bar)), 40)
+
+    textbutton "PUSH!":
+        xalign 0.5
+        ypos 0.6
+        text_size 64
+        action Function(qte_push, goal, 8)
+    key "K_SPACE" action Function(qte_push, goal, 8)
+    timer 0.05 repeat True action Function(qte_tick, drain)
+
+
 
 label to_living_room(lit=True):
     scene bg_living_room
@@ -340,15 +383,17 @@ label day_27:
     $ workout_wins = 0
     $ ex_i = 0
     while ex_i < len(EXERCISES):
-        $ ex_name, ex_goal = EXERCISES[ex_i]
+        $ ex_name, ex_goal, ex_drain = EXERCISES[ex_i]
         $ qte_clicks = 0
-        call screen qte_screen(ex_name, 4)
-        if qte_clicks >= ex_goal:
+        $ qte_bar = 100.0
+        call screen qte_screen(ex_name, ex_goal, ex_drain)
+        if _return == "win":
             "[ex_name]: clean. Felt great"
             $ workout_wins += 1
         else:
-            "[ex_name]: ugly, but I got through it."
+            "[ex_name]: my arms gave out, but I got through it."
         $ ex_i += 1
+    
     
     $ calm += 1
     n "Breaking a sweat was the best decision I made."

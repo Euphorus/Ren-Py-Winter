@@ -385,7 +385,7 @@ define gui.nvl_spacing = 24
 ## speaking character.
 define gui.nvl_name_ypos = 0
 define gui.nvl_name_width = int(config.screen_width * 0.6)
-define gui.nvl_name_xpos = (config.screen_width - gui.nvl_text_width) // 2
+define gui.nvl_name_xpos = (config.screen_width - gui.nvl_name_width) // 2
 define gui.nvl_name_xalign = 1.0
 
 ## The position, width, and alignment of the dialogue text.
